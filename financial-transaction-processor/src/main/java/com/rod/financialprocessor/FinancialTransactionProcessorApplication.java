@@ -1,4 +1,4 @@
-package com.rod.financialtransactionprocessor;
+package com.rod.financialprocessor;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

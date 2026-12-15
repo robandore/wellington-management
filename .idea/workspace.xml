@@ -142,6 +142,25 @@
       <option name="filePath" />
       <method v="2" />
     </configuration>
+    <configuration name="FinancialTransactionProcessorApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
+      <module name="financial-transaction-processor" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.rod.financialprocessor.FinancialTransactionProcessorApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.rod.financialprocessor.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Spring Boot.FinancialTransactionProcessorApplication" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
