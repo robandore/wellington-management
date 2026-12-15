@@ -4,13 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3e5934ce-1aa2-43b3-bd82-ab35e494c866" name="Changes" comment="short take-home assessment">
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/AGENTS.md" afterDir="false" />
+    <list default="true" id="3e5934ce-1aa2-43b3-bd82-ab35e494c866" name="Changes" comment="Rename package">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,23 +34,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0000000000360383" />
-      <entry key="M2" value="1.0000120063136524" />
-      <entry key="M5" value="1.0247172053785256" />
-      <entry key="M10" value="1.3144340684233362" />
-      <entry key="M15" value="1.7340174340104944" />
-      <entry key="M30" value="2.7134963117063124" />
-      <entry key="H1" value="3.618011683205749" />
-      <entry key="H2" value="4.23605418755272" />
-      <entry key="H4" value="4.597807212948507" />
-      <entry key="D1" value="4.929973670660118" />
-      <entry key="W1" value="4.989920358502511" />
+      <entry key="MS100" value="1.52908169520174" />
+      <entry key="MS500" value="2.1402472884685877" />
+      <entry key="S2" value="3.9364285395739294" />
+      <entry key="S5" value="5.705796190959491" />
+      <entry key="S10" value="6.693447294111592" />
+      <entry key="S30" value="7.913402415244446" />
+      <entry key="S60" value="9.325352016432472" />
+      <entry key="M2" value="11.106963630804312" />
+      <entry key="M5" value="13.054842920160114" />
+      <entry key="M10" value="14.162542159613123" />
+      <entry key="M15" value="14.861256871871623" />
+      <entry key="M30" value="16.163052409773968" />
+      <entry key="H1" value="17.29056681735655" />
+      <entry key="H2" value="18.05440861889699" />
+      <entry key="H4" value="18.501718143888294" />
+      <entry key="D1" value="18.913150523518663" />
+      <entry key="W1" value="18.98749617756521" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -76,23 +72,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.4322686156539326" />
-      <entry key="MS500" value="0.8455722873775164" />
-      <entry key="S2" value="0.9589317213189155" />
-      <entry key="S5" value="0.9833657411384051" />
-      <entry key="S10" value="0.9916479925550221" />
-      <entry key="S30" value="0.9972082106839054" />
-      <entry key="S60" value="0.9986031297546856" />
-      <entry key="M2" value="0.999313324758325" />
-      <entry key="M5" value="1.0244357484145867" />
-      <entry key="M10" value="1.3142820362522667" />
-      <entry key="M15" value="1.7339051717019593" />
-      <entry key="M30" value="2.713427449866103" />
-      <entry key="H1" value="3.6179713740730075" />
-      <entry key="H2" value="4.2360320247146594" />
-      <entry key="H4" value="4.597795543783954" />
-      <entry key="D1" value="4.92997163585297" />
-      <entry key="W1" value="4.989920065496801" />
+      <entry key="MS100" value="1.4805425887567" />
+      <entry key="MS500" value="2.1263254062448085" />
+      <entry key="S2" value="3.929359535021223" />
+      <entry key="S5" value="5.7015458215540535" />
+      <entry key="S10" value="6.690923951810962" />
+      <entry key="S30" value="7.9123625617807924" />
+      <entry key="S60" value="9.324639667009604" />
+      <entry key="M2" value="11.106410098644478" />
+      <entry key="M5" value="13.054495329846787" />
+      <entry key="M10" value="14.162324751436591" />
+      <entry key="M15" value="14.861093032658417" />
+      <entry key="M30" value="16.16295299863641" />
+      <entry key="H1" value="17.29050959880488" />
+      <entry key="H2" value="18.054377475433512" />
+      <entry key="H4" value="18.50170183161827" />
+      <entry key="D1" value="18.91314769141648" />
+      <entry key="W1" value="18.98749577005386" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -107,12 +103,16 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "JUnit.AccountTest.executor": "Coverage",
+    "JUnit.TransactionTest.rejectsNullTransactionId.executor": "Run",
+    "JUnit.com.rod.financialprocessor.domain.model in financial-transaction-processor.executor": "Coverage",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Spring Boot.FinancialTransactionProcessorApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "master",
     "kotlin-language-version-configured": "true",
@@ -130,7 +130,66 @@
       <recent name="C:\Users\roban\Documents\Projects\Wellington Management" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Spring Boot.FinancialTransactionProcessorApplication">
+    <configuration name="AccountTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="financial-transaction-processor" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.rod.financialprocessor.domain.model.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.rod.financialprocessor.domain.model" />
+      <option name="MAIN_CLASS_NAME" value="com.rod.financialprocessor.domain.model.AccountTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TransactionTest.rejectsNullTransactionId" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="financial-transaction-processor" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.rod.financialprocessor.domain.model.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.rod.financialprocessor.domain.model" />
+      <option name="MAIN_CLASS_NAME" value="com.rod.financialprocessor.domain.model.TransactionTest" />
+      <option name="METHOD_NAME" value="rejectsNullTransactionId" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="com.rod.financialprocessor in financial-transaction-processor" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="financial-transaction-processor" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.rod.financialprocessor.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.rod.financialprocessor" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="com.rod.financialprocessor.domain.model in financial-transaction-processor" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="financial-transaction-processor" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.rod.financialprocessor.domain.model.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.rod.financialprocessor.domain.model" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <module name="Wellington Management" />
       <method v="2">
@@ -159,6 +218,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="Spring Boot.FinancialTransactionProcessorApplication" />
+        <item itemvalue="JUnit.com.rod.financialprocessor in financial-transaction-processor" />
+        <item itemvalue="JUnit.TransactionTest.rejectsNullTransactionId" />
+        <item itemvalue="JUnit.com.rod.financialprocessor.domain.model in financial-transaction-processor" />
+        <item itemvalue="JUnit.AccountTest" />
       </list>
     </recent_temporary>
   </component>
@@ -185,6 +248,16 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="short take-home assessment" />
-    <option name="LAST_COMMIT_MESSAGE" value="short take-home assessment" />
+    <MESSAGE value="Initial Spring Boot code" />
+    <MESSAGE value="Rename package" />
+    <option name="LAST_COMMIT_MESSAGE" value="Rename package" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/Wellington_Management$com_rod_financialprocessor_domain_model_in_financial_transaction_processor.ic" NAME="com.rod.financialprocessor.domain.model in financial-transaction-processor Coverage Results" MODIFIED="1797364518312" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>com.rod.financialprocessor.domain.model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/Wellington_Management$AccountTest.ic" NAME="AccountTest Coverage Results" MODIFIED="1797364123556" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>com.rod.financialprocessor.domain.model.*</FILTER>
+    </SUITE>
   </component>
 </project>
