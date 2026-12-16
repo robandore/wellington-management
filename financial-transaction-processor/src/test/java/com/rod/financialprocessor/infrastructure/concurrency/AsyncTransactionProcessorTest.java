@@ -70,6 +70,40 @@ class AsyncTransactionProcessorTest {
     }
 
     @Test
+    void rejectsCurrencyMismatchWithoutChangingAccountBalance() {
+        Account account = new Account(ACCOUNT_ID, AMOUNT_100, USD);
+        InMemoryAccountRepository repository = new InMemoryAccountRepository();
+        repository.save(account);
+        Transaction transaction = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT,
+                AMOUNT_100, Currency.getInstance("EUR"));
+
+        try (AsyncTransactionProcessor processor = new AsyncTransactionProcessor(repository, 1, 1, Duration.ZERO, 1)) {
+            processor.submit(transaction);
+        }
+
+        assertThat(transaction.getStatus()).isEqualTo(TransactionStatus.REJECTED);
+        assertThat(account.getBalance()).isEqualByComparingTo(AMOUNT_100);
+    }
+
+    @Test
+    void rejectsMissingAccountAndContinuesProcessingSubsequentTransactions() {
+        InMemoryAccountRepository repository = new InMemoryAccountRepository();
+        Account account = new Account(ACCOUNT_ID_2, AMOUNT_100, USD);
+        repository.save(account);
+        Transaction missingAccount = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD);
+        Transaction succeeding = new Transaction(TRANSACTION_ID_2, ACCOUNT_ID_2, TransactionType.CREDIT, AMOUNT_100, USD);
+
+        try (AsyncTransactionProcessor processor = new AsyncTransactionProcessor(repository, 1, 1, Duration.ZERO, 2)) {
+            processor.submit(missingAccount);
+            processor.submit(succeeding);
+        }
+
+        assertThat(missingAccount.getStatus()).isEqualTo(TransactionStatus.REJECTED);
+        assertThat(succeeding.getStatus()).isEqualTo(TransactionStatus.COMPLETED);
+        assertThat(account.getBalance()).isEqualByComparingTo("200.00");
+    }
+
+    @Test
     void serializesConcurrentDebitsForSameAccount() {
         InMemoryAccountRepository repository = new InMemoryAccountRepository();
         Account account = new Account(ACCOUNT_ID, AMOUNT_100, USD);
@@ -101,7 +135,8 @@ class AsyncTransactionProcessorTest {
             if (!bothLookupsStarted.await(5, TimeUnit.SECONDS)) {
                 throw new IllegalStateException("Transactions did not reach account lookup concurrently");
             }
-            return Optional.ofNullable(accounts.get(invocation.getArgument(0)));
+            String key = invocation.getArgument(0);
+            return Optional.ofNullable(accounts.get(key));
         });
         Transaction first = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD);
         Transaction second = new Transaction(TRANSACTION_ID_2, ACCOUNT_ID_2, TransactionType.CREDIT, AMOUNT_100, USD);
@@ -172,5 +207,36 @@ class AsyncTransactionProcessorTest {
         assertThat(failing.getStatus()).isEqualTo(TransactionStatus.FAILED);
         assertThat(succeeding.getStatus()).isEqualTo(TransactionStatus.COMPLETED);
         assertThat(workingAccount.getBalance()).isEqualByComparingTo("200.00");
+    }
+
+    @Test
+    void releasesAccountLockAfterProcessingFailure() throws InterruptedException {
+        AccountRepository repository = mock(AccountRepository.class);
+        Account account = new Account(ACCOUNT_ID, AMOUNT_100, USD);
+        CountDownLatch firstLookupStarted = new CountDownLatch(1);
+        CountDownLatch releaseFailure = new CountDownLatch(1);
+        when(repository.findById(ACCOUNT_ID)).thenAnswer(invocation -> {
+            firstLookupStarted.countDown();
+            if (!releaseFailure.await(5, TimeUnit.SECONDS)) {
+                throw new IllegalStateException("Timed out waiting to trigger processing failure");
+            }
+            throw new IllegalStateException("Repository failure");
+        }).thenReturn(Optional.of(account));
+        Transaction failing = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD);
+        Transaction succeeding = new Transaction(TRANSACTION_ID_2, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD);
+        AsyncTransactionProcessor processor = new AsyncTransactionProcessor(repository, 1, 1, Duration.ZERO, 1);
+
+        try {
+            processor.submit(failing);
+            assertThat(firstLookupStarted.await(5, TimeUnit.SECONDS)).isTrue();
+            processor.submit(succeeding);
+        } finally {
+            releaseFailure.countDown();
+            processor.close();
+        }
+
+        assertThat(failing.getStatus()).isEqualTo(TransactionStatus.FAILED);
+        assertThat(succeeding.getStatus()).isEqualTo(TransactionStatus.COMPLETED);
+        assertThat(account.getBalance()).isEqualByComparingTo("200.00");
     }
 }

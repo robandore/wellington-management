@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3e5934ce-1aa2-43b3-bd82-ab35e494c866" name="Changes" comment="Adds persistence in memory">
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/infrastructure/concurrency/AsyncTransactionProcessor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/domain/model/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/domain/model/Transaction.java" afterDir="false" />
+    <list default="true" id="3e5934ce-1aa2-43b3-bd82-ab35e494c866" name="Changes" comment="Adds concurrency">
+      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/infrastructure/concurrency/AsyncTransactionProcessorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/infrastructure/concurrency/AsyncTransactionProcessorTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,61 +40,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
+      <entry key="MS100" value="8.661934786545188E-33" />
+      <entry key="MS500" value="6.032021597982704E-7" />
+      <entry key="S2" value="0.046547901351959825" />
+      <entry key="S5" value="0.4441558628773756" />
+      <entry key="S10" value="0.9424150590398276" />
+      <entry key="S30" value="1.5566300926437366" />
+      <entry key="S60" value="1.790274689473616" />
+      <entry key="M2" value="2.1226057812914187" />
+      <entry key="M5" value="3.3696573678007744" />
+      <entry key="M10" value="6.398448235722563" />
+      <entry key="M15" value="9.66026840810453" />
+      <entry key="M30" value="16.73025295712813" />
+      <entry key="H1" value="23.373944931717844" />
+      <entry key="H2" value="30.097816716958114" />
+      <entry key="H4" value="39.07656369491655" />
+      <entry key="D1" value="58.34817564205706" />
+      <entry key="W1" value="63.96600705017925" />
+    </decayedCancelled>
+    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000000000497" />
-      <entry key="S10" value="1.000000314734827" />
-      <entry key="S30" value="1.0107998259599775" />
-      <entry key="S60" value="1.1514292853054315" />
-      <entry key="M2" value="1.663165649683218" />
-      <entry key="M5" value="3.6729701300140896" />
-      <entry key="M10" value="7.867981498301082" />
-      <entry key="M15" value="11.42934021822506" />
-      <entry key="M30" value="17.690392610472845" />
-      <entry key="H1" value="22.760949575189667" />
-      <entry key="H2" value="28.261814843083382" />
-      <entry key="H4" value="36.48913859841153" />
-      <entry key="D1" value="54.70362458757117" />
-      <entry key="W1" value="60.0217874016541" />
-    </decayedCancelled>
-    <decayedSelected>
-      <entry key="MS100" value="1.1154899683579602E-227" />
-      <entry key="MS500" value="4.0690510058684435E-46" />
-      <entry key="S2" value="4.491312599906588E-12" />
-      <entry key="S5" value="2.8903425608642047E-5" />
-      <entry key="S10" value="0.00537674555873314" />
-      <entry key="S30" value="0.1834035139232233" />
-      <entry key="S60" value="0.5127730226812379" />
-      <entry key="M2" value="1.1017755446418367" />
-      <entry key="M5" value="3.3336211228193133" />
-      <entry key="M10" value="6.5818445499552745" />
-      <entry key="M15" value="8.713118674644988" />
-      <entry key="M30" value="11.930526494643535" />
-      <entry key="H1" value="14.182338763569085" />
-      <entry key="H2" value="15.685330388606808" />
-      <entry key="H4" value="16.84052656448534" />
-      <entry key="D1" value="18.5109439988933" />
-      <entry key="W1" value="18.925668569822903" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.000000001788371" />
+      <entry key="S60" value="1.0000506349224643" />
+      <entry key="M2" value="1.0109485251102492" />
+      <entry key="M5" value="1.527012887375088" />
+      <entry key="M10" value="3.6169782849167684" />
+      <entry key="M15" value="5.711313036857827" />
+      <entry key="M30" value="9.77291205099544" />
+      <entry key="H1" value="13.161578232439915" />
+      <entry key="H2" value="15.524952218922095" />
+      <entry key="H4" value="17.205640017486306" />
+      <entry key="D1" value="19.39276352055338" />
+      <entry key="W1" value="19.908359977641002" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8645372313078652" />
-      <entry key="MS500" value="0.9713074955416333" />
-      <entry key="S2" value="0.9927483754435914" />
-      <entry key="S5" value="0.9971185143248957" />
-      <entry key="S10" value="1.003595882751884" />
-      <entry key="S30" value="1.1890800390409828" />
-      <entry key="S60" value="1.6524656326476008" />
-      <entry key="M2" value="2.746697615912008" />
-      <entry key="M5" value="6.9844876414840735" />
-      <entry key="M10" value="14.428698621964111" />
-      <entry key="M15" value="20.12373950891454" />
-      <entry key="M30" value="29.607875559691564" />
-      <entry key="H1" value="36.935426443315585" />
-      <entry key="H2" value="43.94278587195525" />
-      <entry key="H4" value="53.32734600743201" />
-      <entry key="D1" value="73.21415445182866" />
-      <entry key="W1" value="78.94739592502248" />
+      <entry key="MS100" value="0.009355302379835381" />
+      <entry key="MS500" value="0.3928366521210616" />
+      <entry key="S2" value="0.8290996529269387" />
+      <entry key="S5" value="1.3129703483327944" />
+      <entry key="S10" value="1.8493068218207231" />
+      <entry key="S30" value="2.5139054818206517" />
+      <entry key="S60" value="2.766938605257775" />
+      <entry key="M2" value="3.121108039233719" />
+      <entry key="M5" value="4.888111591119436" />
+      <entry key="M10" value="10.004463454549628" />
+      <entry key="M15" value="15.359743846475064" />
+      <entry key="M30" value="26.49271197745652" />
+      <entry key="H1" value="36.52834964172806" />
+      <entry key="H2" value="45.61851591298453" />
+      <entry key="H4" value="56.27986384454919" />
+      <entry key="D1" value="77.74050963906679" />
+      <entry key="W1" value="83.87430445993739" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -145,7 +143,7 @@
       <recent name="C:\Users\roban\Documents\Projects\Wellington Management" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.AsyncTransactionProcessorTest">
+  <component name="RunManager" selected="JUnit.All in financial-transaction-processor">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.rod.financialprocessor.Main" />
       <module name="financial-transaction-processor" />
@@ -226,9 +224,9 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.All in financial-transaction-processor" />
         <item itemvalue="JUnit.AsyncTransactionProcessorTest" />
         <item itemvalue="JUnit.AsyncTransactionProcessorTest.marksTransactionFailedWhenQueueIsFull" />
-        <item itemvalue="JUnit.All in financial-transaction-processor" />
         <item itemvalue="Application.Main" />
         <item itemvalue="JUnit.InMemoryTransactionRepositoryTest" />
       </list>
@@ -262,7 +260,8 @@
     <MESSAGE value="Adds model" />
     <MESSAGE value="Adds application layer" />
     <MESSAGE value="Adds persistence in memory" />
-    <option name="LAST_COMMIT_MESSAGE" value="Adds persistence in memory" />
+    <MESSAGE value="Adds concurrency" />
+    <option name="LAST_COMMIT_MESSAGE" value="Adds concurrency" />
   </component>
   <component name="XDebuggerManager">
     <watches-manager>
