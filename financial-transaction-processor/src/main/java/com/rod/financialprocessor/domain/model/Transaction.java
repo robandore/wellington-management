@@ -14,7 +14,7 @@ public class Transaction {
     private final TransactionType type;
     private final BigDecimal amount;
     private final Currency currency;
-    private TransactionStatus status;
+    private volatile TransactionStatus status;
 
     public Transaction(String transactionId, String accountId, TransactionType type,
                        BigDecimal amount, Currency currency) {
@@ -62,9 +62,10 @@ public class Transaction {
         return status;
     }
 
-    public void transitionTo(TransactionStatus nextStatus) {
+    public synchronized void transitionTo(TransactionStatus nextStatus) {
         boolean valid = switch (status) {
-            case PENDING -> nextStatus == TransactionStatus.PROCESSING;
+            case PENDING -> nextStatus == TransactionStatus.PROCESSING
+                    || nextStatus == TransactionStatus.FAILED;
             case PROCESSING -> nextStatus == TransactionStatus.COMPLETED
                     || nextStatus == TransactionStatus.REJECTED
                     || nextStatus == TransactionStatus.FAILED;
