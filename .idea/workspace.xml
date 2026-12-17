@@ -4,21 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3e5934ce-1aa2-43b3-bd82-ab35e494c866" name="Changes" comment="Adds getBalance to the API REST.">
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/application/exception/AccountConflictException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/TestConstants.java" afterDir="false" />
+    <list default="true" id="3e5934ce-1aa2-43b3-bd82-ab35e494c866" name="Changes" comment="Fix Account overwrite, Account balance volatile and tidy up tests">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/exception/RestExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/exception/RestExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/domain/model/Account.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/domain/model/Account.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/infrastructure/persistence/memory/InMemoryAccountRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/infrastructure/persistence/memory/InMemoryAccountRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/api/controller/RestApiTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/api/controller/RestApiTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/application/service/AccountServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/application/service/AccountServiceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/application/service/TransactionServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/application/service/TransactionServiceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/domain/model/AccountTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/domain/model/AccountTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/domain/model/TransactionTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/domain/model/TransactionTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/infrastructure/concurrency/AsyncTransactionProcessorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/infrastructure/concurrency/AsyncTransactionProcessorTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/infrastructure/persistence/memory/InMemoryAccountRepositoryTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/infrastructure/persistence/memory/InMemoryAccountRepositoryTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/infrastructure/persistence/memory/InMemoryTransactionRepositoryTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/infrastructure/persistence/memory/InMemoryTransactionRepositoryTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -47,6 +35,9 @@
     &quot;accountId&quot;: &quot;2631e068-f092-4044-a184-181319305a3c&quot;
   }
 }</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="jar://$MAVEN_REPOSITORY$/org/springframework/spring-web/7.1.0/spring-web-7.1.0-sources.jar!/org/springframework/http/HttpStatus.java" root0="SKIP_INSPECTION" />
+  </component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
@@ -57,57 +48,57 @@
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
       <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000000429" />
-      <entry key="S30" value="1.000034968933769" />
-      <entry key="S60" value="1.0059134536244896" />
-      <entry key="M2" value="1.0768989832479345" />
-      <entry key="M5" value="1.358436641215016" />
-      <entry key="M10" value="1.6151233844559671" />
-      <entry key="M15" value="1.8485748941526994" />
-      <entry key="M30" value="3.4579973587099544" />
-      <entry key="H1" value="9.546406430086009" />
-      <entry key="H2" value="21.277026310354753" />
-      <entry key="H4" value="36.75175805752792" />
-      <entry key="D1" value="69.29710068947415" />
-      <entry key="W1" value="79.16042814464186" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.000000156118163" />
+      <entry key="S60" value="1.000628737874386" />
+      <entry key="M2" value="1.1338090775091276" />
+      <entry key="M5" value="6.438316578794206" />
+      <entry key="M10" value="21.120768368347665" />
+      <entry key="M15" value="32.494031209532345" />
+      <entry key="M30" value="51.24025059002894" />
+      <entry key="H1" value="68.26621107142645" />
+      <entry key="H2" value="86.49480310706544" />
+      <entry key="H4" value="106.37948158206893" />
+      <entry key="D1" value="145.21439176327405" />
+      <entry key="W1" value="156.83306766989332" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="7.893970394500003E-73" />
-      <entry key="MS500" value="3.955482323471793E-15" />
-      <entry key="S2" value="3.6040798706823247E-4" />
-      <entry key="S5" value="0.06243636470300784" />
-      <entry key="S10" value="0.352268365332402" />
-      <entry key="S30" value="1.1204167688517506" />
-      <entry key="S60" value="1.5110952074959234" />
-      <entry key="M2" value="1.9163314214459901" />
-      <entry key="M5" value="2.834615223177616" />
-      <entry key="M10" value="3.6174329564567835" />
-      <entry key="M15" value="4.0205457847027555" />
-      <entry key="M30" value="4.980898619340916" />
-      <entry key="H1" value="7.738909737177655" />
-      <entry key="H2" value="12.72445111954626" />
-      <entry key="H4" value="18.039536191610058" />
-      <entry key="D1" value="25.810165632406513" />
-      <entry key="W1" value="27.669507820733987" />
+      <entry key="MS100" value="2.6611018375725106E-250" />
+      <entry key="MS500" value="1.2162204428296058E-50" />
+      <entry key="S2" value="3.3208791755055864E-13" />
+      <entry key="S5" value="1.0199287657214597E-5" />
+      <entry key="S10" value="0.003253226203871052" />
+      <entry key="S30" value="0.2472215555856783" />
+      <entry key="S60" value="1.2003161358988668" />
+      <entry key="M2" value="3.4980625835120924" />
+      <entry key="M5" value="9.026881851623402" />
+      <entry key="M10" value="14.578392966377718" />
+      <entry key="M15" value="17.94278782503816" />
+      <entry key="M30" value="23.30557864611461" />
+      <entry key="H1" value="28.76497727570648" />
+      <entry key="H2" value="35.44771923459285" />
+      <entry key="H4" value="42.21098623736513" />
+      <entry key="D1" value="52.167663271980246" />
+      <entry key="W1" value="54.57181617140516" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.7815995749698655E-29" />
-      <entry key="MS500" value="1.944728247852596E-6" />
-      <entry key="S2" value="0.03757866846780216" />
-      <entry key="S5" value="0.3196915489170242" />
-      <entry key="S10" value="0.8356046457040699" />
-      <entry key="S30" value="1.8842084032484112" />
-      <entry key="S60" value="2.386148455004191" />
-      <entry key="M2" value="2.9222992700133616" />
-      <entry key="M5" value="4.160087095037882" />
-      <entry key="M10" value="5.214056056061428" />
-      <entry key="M15" value="5.8560350401638" />
-      <entry key="M30" value="8.431209826331974" />
-      <entry key="H1" value="17.279748796123155" />
-      <entry key="H2" value="33.997190568948156" />
-      <entry key="H4" value="54.78838066681362" />
-      <entry key="D1" value="95.10660408805781" />
-      <entry key="W1" value="106.82983560936609" />
+      <entry key="MS100" value="0.8066417592221263" />
+      <entry key="MS500" value="0.9579352182226964" />
+      <entry key="S2" value="0.9893137269834571" />
+      <entry key="S5" value="0.995720570367516" />
+      <entry key="S10" value="1.0008861344120725" />
+      <entry key="S30" value="1.2407503617899482" />
+      <entry key="S60" value="2.185715042294374" />
+      <entry key="M2" value="4.606366020664158" />
+      <entry key="M5" value="15.429105810365028" />
+      <entry key="M10" value="35.663065650305924" />
+      <entry key="M15" value="50.40432752775921" />
+      <entry key="M30" value="74.52235757137859" />
+      <entry key="H1" value="97.0157269196009" />
+      <entry key="H2" value="121.9326336551254" />
+      <entry key="H4" value="148.5844894265668" />
+      <entry key="D1" value="197.38082073129792" />
+      <entry key="W1" value="211.4046996930902" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -131,6 +122,7 @@
     "JUnit.InMemoryTransactionRepositoryTest.executor": "Run",
     "JUnit.RestApiTest.createsAccount.executor": "Run",
     "JUnit.RestApiTest.executor": "Run",
+    "JUnit.RestApiTest.submitsTransaction.executor": "Run",
     "JUnit.TransactionServiceTest.executor": "Run",
     "JUnit.TransactionTest.rejectsNullTransactionId.executor": "Run",
     "JUnit.com.rod.financialprocessor in financial-transaction-processor.executor": "Coverage",
@@ -165,7 +157,7 @@
       <command value="mvn clean verify" />
     </option>
   </component>
-  <component name="RunManager" selected="JUnit.All in financial-transaction-processor">
+  <component name="RunManager" selected="JUnit.RestApiTest">
     <configuration name="AccountTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="financial-transaction-processor" />
       <extension name="coverage">
@@ -189,32 +181,33 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="InMemoryAccountRepositoryTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="RestApiTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="financial-transaction-processor" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.rod.financialprocessor.infrastructure.persistence.memory.*" />
+          <option name="PATTERN" value="com.rod.financialprocessor.api.controller.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="com.rod.financialprocessor.infrastructure.persistence.memory" />
-      <option name="MAIN_CLASS_NAME" value="com.rod.financialprocessor.infrastructure.persistence.memory.InMemoryAccountRepositoryTest" />
+      <option name="PACKAGE_NAME" value="com.rod.financialprocessor.api.controller" />
+      <option name="MAIN_CLASS_NAME" value="com.rod.financialprocessor.api.controller.RestApiTest" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="InMemoryTransactionRepositoryTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="RestApiTest.submitsTransaction" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="financial-transaction-processor" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.rod.financialprocessor.infrastructure.persistence.memory.*" />
+          <option name="PATTERN" value="com.rod.financialprocessor.api.controller.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="com.rod.financialprocessor.infrastructure.persistence.memory" />
-      <option name="MAIN_CLASS_NAME" value="com.rod.financialprocessor.infrastructure.persistence.memory.InMemoryTransactionRepositoryTest" />
-      <option name="TEST_OBJECT" value="class" />
+      <option name="PACKAGE_NAME" value="com.rod.financialprocessor.api.controller" />
+      <option name="MAIN_CLASS_NAME" value="com.rod.financialprocessor.api.controller.RestApiTest" />
+      <option name="METHOD_NAME" value="submitsTransaction" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -247,11 +240,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.RestApiTest" />
+        <item itemvalue="JUnit.RestApiTest.submitsTransaction" />
         <item itemvalue="JUnit.All in financial-transaction-processor" />
         <item itemvalue="JUnit.TransactionServiceTest" />
         <item itemvalue="JUnit.AccountTest" />
-        <item itemvalue="JUnit.InMemoryAccountRepositoryTest" />
-        <item itemvalue="JUnit.InMemoryTransactionRepositoryTest" />
       </list>
     </recent_temporary>
   </component>
@@ -287,7 +280,8 @@
     <MESSAGE value="improves concurrency tests" />
     <MESSAGE value="Adds API REST y HTTP errors." />
     <MESSAGE value="Adds getBalance to the API REST." />
-    <option name="LAST_COMMIT_MESSAGE" value="Adds getBalance to the API REST." />
+    <MESSAGE value="Fix Account overwrite, Account balance volatile and tidy up tests" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix Account overwrite, Account balance volatile and tidy up tests" />
   </component>
   <component name="XDebuggerManager">
     <watches-manager>

@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -51,13 +52,11 @@ class RestApiTest {
 
         mockMvc.perform(post("/api/accounts")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {"accountId":"%s","initialBalance":100.00,"currency":"USD"}
-                                """.formatted(ACCOUNT_ID)))
+                        .content(accountBody()))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.accountId").value(ACCOUNT_ID))
                 .andExpect(jsonPath("$.balance").value(100.00))
-                .andExpect(jsonPath("$.currency").value("USD"));
+                .andExpect(jsonPath("$.currency").value(USD.getCurrencyCode()));
     }
 
     @Test
@@ -67,11 +66,9 @@ class RestApiTest {
 
         mockMvc.perform(post("/api/accounts")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {"accountId":"%s","initialBalance":100.00,"currency":"USD"}
-                                """.formatted(ACCOUNT_ID)))
+                        .content(accountBody()))
                 .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.status").value(409))
+                .andExpect(jsonPath("$.status").value(HttpStatus.CONFLICT.value()))
                 .andExpect(jsonPath("$.message").value("Account ID already exists: " + ACCOUNT_ID));
     }
 
@@ -83,7 +80,7 @@ class RestApiTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.accountId").value(ACCOUNT_ID))
                 .andExpect(jsonPath("$.balance").value(100.00))
-                .andExpect(jsonPath("$.currency").value("USD"));
+                .andExpect(jsonPath("$.currency").value(USD.getCurrencyCode()));
     }
 
     @Test
@@ -93,7 +90,7 @@ class RestApiTest {
 
         mockMvc.perform(get("/api/accounts/{accountId}/balance", ACCOUNT_ID))
                 .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.status").value(HttpStatus.NOT_FOUND.value()))
                 .andExpect(jsonPath("$.message").value("Account not found: " + ACCOUNT_ID));
     }
 
@@ -105,8 +102,8 @@ class RestApiTest {
                                 {"accountId":" ","initialBalance":-1,"currency":"US"}
                                 """))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.status").value(400))
-                .andExpect(jsonPath("$.error").value("Bad Request"))
+                .andExpect(jsonPath("$.status").value(HttpStatus.BAD_REQUEST.value()))
+                .andExpect(jsonPath("$.error").value(HttpStatus.BAD_REQUEST.getReasonPhrase()))
                 .andExpect(jsonPath("$.message").isNotEmpty())
                 .andExpect(jsonPath("$.timestamp").isNotEmpty());
         verify(accountUseCase, never()).createAccount(eq(" "), eq(new BigDecimal("-1")), eq(USD));
@@ -115,15 +112,15 @@ class RestApiTest {
     @Test
     void submitsTransaction() throws Exception {
         Transaction transaction = transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionStatus.PENDING);
-        when(transactionUseCase.submitTransaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT,
-                new BigDecimal("25.00"), USD)).thenReturn(transaction);
+        when(transactionUseCase.submitTransaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD))
+                .thenReturn(transaction);
 
         mockMvc.perform(post("/api/transactions")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(transactionBody()))
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.transactionId").value(TRANSACTION_ID))
-                .andExpect(jsonPath("$.status").value("PENDING"));
+                .andExpect(jsonPath("$.status").value(TransactionStatus.PENDING.name()));
     }
 
     @Test
@@ -131,10 +128,10 @@ class RestApiTest {
         mockMvc.perform(post("/api/transactions")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"transactionId":"%s","accountId":"%s","type":"CREDIT","amount":0,"currency":"USD"}
-                                """.formatted(TRANSACTION_ID,  ACCOUNT_ID)))
+                                {"transactionId":"%s","accountId":"%s","type":"CREDIT","amount":"%s","currency":"%s"}
+                                """.formatted(TRANSACTION_ID, ACCOUNT_ID, BigDecimal.ZERO, USD)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.status").value(HttpStatus.BAD_REQUEST.value()))
                 .andExpect(jsonPath("$.message").isNotEmpty());
         verify(transactionUseCase, never()).submitTransaction(eq(TRANSACTION_ID), eq(ACCOUNT_ID),
                 eq(TransactionType.CREDIT), eq(BigDecimal.ZERO), eq(USD));
@@ -148,8 +145,8 @@ class RestApiTest {
         mockMvc.perform(get("/api/transactions/" + TRANSACTION_ID))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.transactionId").value(TRANSACTION_ID))
-                .andExpect(jsonPath("$.type").value("CREDIT"))
-                .andExpect(jsonPath("$.status").value("COMPLETED"));
+                .andExpect(jsonPath("$.type").value(TransactionType.CREDIT.name()))
+                .andExpect(jsonPath("$.status").value(TransactionStatus.COMPLETED.name()));
     }
 
     @Test
@@ -159,34 +156,34 @@ class RestApiTest {
 
         mockMvc.perform(get("/api/transactions/missing"))
                 .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.status").value(HttpStatus.NOT_FOUND.value()))
                 .andExpect(jsonPath("$.message").value("Transaction not found: missing"));
     }
 
     @Test
     void returnsConflictWhenTransactionIdHasDifferentRequestData() throws Exception {
-        when(transactionUseCase.submitTransaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT,
-                new BigDecimal("25.00"), USD)).thenThrow(new TransactionConflictException(TRANSACTION_ID));
+        when(transactionUseCase.submitTransaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD))
+                .thenThrow(new TransactionConflictException(TRANSACTION_ID));
 
         mockMvc.perform(post("/api/transactions")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(transactionBody()))
                 .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.status").value(409))
+                .andExpect(jsonPath("$.status").value(HttpStatus.CONFLICT.value()))
                 .andExpect(jsonPath("$.message").value(
                         "Transaction ID already exists with different data: " + TRANSACTION_ID));
     }
 
     @Test
     void returnsServiceUnavailableWhenQueueRejectsTransaction() throws Exception {
-        when(transactionUseCase.submitTransaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT,
-                new BigDecimal("25.00"), USD)).thenThrow(new RejectedExecutionException("Queue full"));
+        when(transactionUseCase.submitTransaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD))
+                .thenThrow(new RejectedExecutionException("Queue full"));
 
         mockMvc.perform(post("/api/transactions")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(transactionBody()))
                 .andExpect(status().isServiceUnavailable())
-                .andExpect(jsonPath("$.status").value(503))
+                .andExpect(jsonPath("$.status").value(HttpStatus.SERVICE_UNAVAILABLE.value()))
                 .andExpect(jsonPath("$.message").value("Transaction processing queue is full"));
     }
 
@@ -196,13 +193,12 @@ class RestApiTest {
 
         mockMvc.perform(get("/api/transactions/" + TRANSACTION_ID))
                 .andExpect(status().isInternalServerError())
-                .andExpect(jsonPath("$.status").value(500))
+                .andExpect(jsonPath("$.status").value(HttpStatus.INTERNAL_SERVER_ERROR.value()))
                 .andExpect(jsonPath("$.message").value("An unexpected error occurred"));
     }
 
     private static Transaction transaction(String transactionId, String accountId, TransactionStatus status) {
-        Transaction transaction = new Transaction(transactionId, accountId, TransactionType.CREDIT,
-                new BigDecimal("25.00"), USD);
+        Transaction transaction = new Transaction(transactionId, accountId, TransactionType.CREDIT, AMOUNT_100, USD);
         if (status != TransactionStatus.PENDING) {
             transaction.transitionTo(TransactionStatus.PROCESSING);
             transaction.transitionTo(status);
@@ -210,9 +206,15 @@ class RestApiTest {
         return transaction;
     }
 
+    private static String accountBody() {
+        return """
+                {"accountId":"%s","initialBalance":"%s","currency":"%s"}
+                """.formatted(ACCOUNT_ID, AMOUNT_100, USD);
+    }
+
     private static String transactionBody() {
         return """
-                {"transactionId":"%s","accountId":"%s","type":"CREDIT","amount":25.00,"currency":"USD"}
-                """.formatted(TRANSACTION_ID, ACCOUNT_ID);
+                {"transactionId":"%s","accountId":"%s","type":"CREDIT","amount":"%s","currency":"%s"}
+                """.formatted(TRANSACTION_ID, ACCOUNT_ID, AMOUNT_100, USD);
     }
 }
