@@ -65,6 +65,28 @@ class RestApiTest {
     }
 
     @Test
+    void retrievesAccountBalance() throws Exception {
+        when(accountUseCase.getAccount(ACCOUNT_ID)).thenReturn(new Account(ACCOUNT_ID, AMOUNT_100, USD));
+
+        mockMvc.perform(get("/api/accounts/{accountId}/balance", ACCOUNT_ID))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accountId").value(ACCOUNT_ID))
+                .andExpect(jsonPath("$.balance").value(100.00))
+                .andExpect(jsonPath("$.currency").value("USD"));
+    }
+
+    @Test
+    void returnsNotFoundWhenAccountDoesNotExist() throws Exception {
+        when(accountUseCase.getAccount(ACCOUNT_ID))
+                .thenThrow(new com.rod.financialprocessor.application.exception.AccountNotFoundException(ACCOUNT_ID));
+
+        mockMvc.perform(get("/api/accounts/{accountId}/balance", ACCOUNT_ID))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.message").value("Account not found: " + ACCOUNT_ID));
+    }
+
+    @Test
     void rejectsInvalidAccountRequestBody() throws Exception {
         mockMvc.perform(post("/api/accounts")
                         .contentType(MediaType.APPLICATION_JSON)

@@ -8,4 +8,6 @@ import java.util.Currency;
 public interface AccountUseCase {
 
     Account createAccount(String accountId, BigDecimal initialBalance, Currency currency);
+
+    Account getAccount(String accountId);
 }

@@ -1,5 +1,6 @@
 package com.rod.financialprocessor.application.service;
 
+import com.rod.financialprocessor.application.exception.AccountNotFoundException;
 import com.rod.financialprocessor.application.port.input.AccountUseCase;
 import com.rod.financialprocessor.application.port.output.AccountRepository;
 import com.rod.financialprocessor.domain.model.Account;
@@ -21,5 +22,11 @@ public class AccountService implements AccountUseCase {
         Account account = new Account(accountId, initialBalance, currency);
         accountRepository.save(account);
         return account;
+    }
+
+    @Override
+    public Account getAccount(String accountId) {
+        return accountRepository.findById(accountId)
+                .orElseThrow(() -> new AccountNotFoundException(accountId));
     }
 }

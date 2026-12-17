@@ -4,18 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3e5934ce-1aa2-43b3-bd82-ab35e494c866" name="Changes" comment="improves concurrency tests">
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/controller/AccountController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/controller/TransactionController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/dto/AccountResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/dto/CreateAccountRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/dto/CreateTransactionRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/dto/ErrorResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/dto/TransactionResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/exception/RestExceptionHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/config/ApplicationConfiguration.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/api/controller/RestApiTest.java" afterDir="false" />
+    <list default="true" id="3e5934ce-1aa2-43b3-bd82-ab35e494c866" name="Changes" comment="Adds API REST y HTTP errors.">
+      <change afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/application/exception/AccountNotFoundException.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/controller/AccountController.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/controller/AccountController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/exception/RestExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/exception/RestExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/application/port/input/AccountUseCase.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/application/port/input/AccountUseCase.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/application/service/AccountService.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/application/service/AccountService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/api/controller/RestApiTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/api/controller/RestApiTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/application/service/AccountServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/financial-transaction-processor/src/test/java/com/rod/financialprocessor/application/service/AccountServiceTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,61 +47,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="6.0178414991111045E-233" />
-      <entry key="MS500" value="3.5965678592124703E-47" />
-      <entry key="S2" value="2.50383171600225E-12" />
-      <entry key="S5" value="2.7642081318685388E-5" />
-      <entry key="S10" value="0.006990263579326597" />
-      <entry key="S30" value="0.2988535177885024" />
-      <entry key="S60" value="0.7715754775818835" />
-      <entry key="M2" value="1.241615686980229" />
-      <entry key="M5" value="1.6627346815016506" />
-      <entry key="M10" value="2.169136654236559" />
-      <entry key="M15" value="3.2408470198070436" />
-      <entry key="M30" value="8.39731851132494" />
-      <entry key="H1" value="17.486031342814197" />
-      <entry key="H2" value="28.150461379794756" />
-      <entry key="H4" value="40.32811306940551" />
-      <entry key="D1" value="64.61973971196686" />
-      <entry key="W1" value="71.69401875927572" />
+      <entry key="MS100" value="1.007041019239147" />
+      <entry key="MS500" value="1.3711308926603372" />
+      <entry key="S2" value="1.7825786836080018" />
+      <entry key="S5" value="2.032467256621948" />
+      <entry key="S10" value="2.4546822659844194" />
+      <entry key="S30" value="3.245734471281518" />
+      <entry key="S60" value="3.5805396394888462" />
+      <entry key="M2" value="3.7867832389954468" />
+      <entry key="M5" value="4.133482961647421" />
+      <entry key="M10" value="4.751835503396858" />
+      <entry key="M15" value="5.633173030687417" />
+      <entry key="M30" value="10.001885248788367" />
+      <entry key="H1" value="18.794435233544196" />
+      <entry key="H2" value="29.896320787587456" />
+      <entry key="H4" value="42.680758352104405" />
+      <entry key="D1" value="68.17233385013071" />
+      <entry key="W1" value="75.62290056738108" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000579030954064" />
-      <entry key="S2" value="1.0872319228804328" />
-      <entry key="S5" value="1.377046783855714" />
-      <entry key="S10" value="1.6243722323626368" />
-      <entry key="S30" value="2.0683340232365266" />
-      <entry key="S60" value="2.3892585955146926" />
-      <entry key="M2" value="2.643790143458491" />
-      <entry key="M5" value="2.8432675061281216" />
-      <entry key="M10" value="2.9858017989471515" />
-      <entry key="M15" value="3.345571358138471" />
-      <entry key="M30" value="5.559971728135178" />
-      <entry key="H1" value="9.758629385247566" />
-      <entry key="H2" value="14.129623940359664" />
-      <entry key="H4" value="17.568940994571122" />
-      <entry key="D1" value="21.86267016835379" />
-      <entry key="W1" value="22.82969680395877" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="6.040802217529372E-131" />
+      <entry key="S5" value="1.0885732643543899E-52" />
+      <entry key="S10" value="1.4442422346610257E-26" />
+      <entry key="S30" value="4.284881712518145E-9" />
+      <entry key="S60" value="1.0874824020156806E-4" />
+      <entry key="M2" value="0.017836371915554147" />
+      <entry key="M5" value="0.3849900788541724" />
+      <entry key="M10" value="1.09869433041679" />
+      <entry key="M15" value="1.7179647010379946" />
+      <entry key="M30" value="3.9842313885237863" />
+      <entry key="H1" value="8.260851387558887" />
+      <entry key="H2" value="13.00015695171613" />
+      <entry key="H4" value="16.852121453250458" />
+      <entry key="D1" value="21.7114103427613" />
+      <entry key="W1" value="22.807065277032496" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.847390721242697E-5" />
-      <entry key="MS500" value="0.12328606004233879" />
-      <entry key="S2" value="0.6439317029302174" />
-      <entry key="S5" value="1.1162397632110463" />
-      <entry key="S10" value="1.4666302556609119" />
-      <entry key="S30" value="2.261876069112646" />
-      <entry key="S60" value="3.076070605774833" />
-      <entry key="M2" value="3.8277753857495393" />
-      <entry key="M5" value="4.477717889052872" />
-      <entry key="M10" value="5.139549707632587" />
-      <entry key="M15" value="6.5752167483538" />
-      <entry key="M30" value="13.949206846076903" />
-      <entry key="H1" value="27.238277653793798" />
-      <entry key="H2" value="42.2756798081929" />
-      <entry key="H4" value="57.894392728709114" />
-      <entry key="D1" value="86.48187850886538" />
-      <entry key="W1" value="94.52363700943076" />
+      <entry key="MS100" value="0.21265195143648594" />
+      <entry key="MS500" value="1.097061404953392" />
+      <entry key="S2" value="1.7049770475334152" />
+      <entry key="S5" value="2.0005307572897086" />
+      <entry key="S10" value="2.4384675859782687" />
+      <entry key="S30" value="3.2402274201351142" />
+      <entry key="S60" value="3.5778718808249352" />
+      <entry key="M2" value="3.802838994810066" />
+      <entry key="M5" value="4.514085085408332" />
+      <entry key="M10" value="5.844587872988645" />
+      <entry key="M15" value="7.345199380952507" />
+      <entry key="M30" value="13.9802309803556" />
+      <entry key="H1" value="27.04983664861362" />
+      <entry key="H2" value="42.892401091083535" />
+      <entry key="H4" value="59.5303154053046" />
+      <entry key="D1" value="89.88321455635996" />
+      <entry key="W1" value="98.42988709113146" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -121,7 +118,7 @@
     "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Application.Main.executor": "Debug",
     "JUnit.AccountTest.executor": "Coverage",
-    "JUnit.All in financial-transaction-processor.executor": "Coverage",
+    "JUnit.All in financial-transaction-processor.executor": "Debug",
     "JUnit.AsyncTransactionProcessorTest.executor": "Run",
     "JUnit.AsyncTransactionProcessorTest.marksTransactionFailedWhenQueueIsFull.executor": "Run",
     "JUnit.InMemoryAccountRepositoryTest.executor": "Run",
@@ -138,7 +135,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "Spring Boot.FinancialTransactionProcessorApplication.executor": "Debug",
+    "Spring Boot.FinancialTransactionProcessorApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "master",
     "kotlin-language-version-configured": "true",
@@ -161,7 +158,7 @@
       <command value="mvn clean verify" />
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.FinancialTransactionProcessorApplication">
+  <component name="RunManager" selected="JUnit.All in financial-transaction-processor">
     <configuration name="All in financial-transaction-processor" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="financial-transaction-processor" />
       <option name="PACKAGE_NAME" value="" />
@@ -243,8 +240,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Spring Boot.FinancialTransactionProcessorApplication" />
         <item itemvalue="JUnit.All in financial-transaction-processor" />
+        <item itemvalue="Spring Boot.FinancialTransactionProcessorApplication" />
         <item itemvalue="JUnit.RestApiTest.createsAccount" />
         <item itemvalue="JUnit.RestApiTest" />
         <item itemvalue="JUnit.AsyncTransactionProcessorTest" />
@@ -281,53 +278,10 @@
     <MESSAGE value="Adds persistence in memory" />
     <MESSAGE value="Adds concurrency" />
     <MESSAGE value="improves concurrency tests" />
-    <option name="LAST_COMMIT_MESSAGE" value="improves concurrency tests" />
+    <MESSAGE value="Adds API REST y HTTP errors." />
+    <option name="LAST_COMMIT_MESSAGE" value="Adds API REST y HTTP errors." />
   </component>
   <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/controller/AccountController.java</url>
-          <line>28</line>
-          <option name="timeStamp" value="10" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/infrastructure/persistence/memory/InMemoryAccountRepository.java</url>
-          <line>14</line>
-          <option name="timeStamp" value="11" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/controller/TransactionController.java</url>
-          <line>30</line>
-          <option name="timeStamp" value="12" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/api/controller/TransactionController.java</url>
-          <line>37</line>
-          <option name="timeStamp" value="13" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/application/service/TransactionService.java</url>
-          <line>52</line>
-          <option name="timeStamp" value="14" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/infrastructure/persistence/memory/InMemoryTransactionRepository.java</url>
-          <line>20</line>
-          <option name="timeStamp" value="15" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/infrastructure/persistence/memory/InMemoryTransactionRepository.java</url>
-          <line>14</line>
-          <option name="timeStamp" value="16" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/financial-transaction-processor/src/main/java/com/rod/financialprocessor/infrastructure/concurrency/AsyncTransactionProcessor.java</url>
-          <line>61</line>
-          <option name="timeStamp" value="17" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
     <watches-manager>
       <configuration name="Application">
         <watch expression="(ciphertextChunks[j] - possibleAmount)" />
@@ -341,7 +295,7 @@
     <SUITE FILE_PATH="coverage/Wellington_Management$com_rod_financialprocessor_in_financial_transaction_processor.ic" NAME="com.rod.financialprocessor in financial-transaction-processor Coverage Results" MODIFIED="1797368900635" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
       <FILTER>com.rod.financialprocessor.*</FILTER>
     </SUITE>
-    <SUITE FILE_PATH="coverage/Wellington_Management$All_in_financial_transaction_processor.ic" NAME="All in financial-transaction-processor Coverage Results" MODIFIED="1797458213324" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/Wellington_Management$All_in_financial_transaction_processor.ic" NAME="All in financial-transaction-processor Coverage Results" MODIFIED="1797464168875" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/Wellington_Management$AccountTest.ic" NAME="AccountTest Coverage Results" MODIFIED="1797364123556" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
       <FILTER>com.rod.financialprocessor.domain.model.*</FILTER>
     </SUITE>
