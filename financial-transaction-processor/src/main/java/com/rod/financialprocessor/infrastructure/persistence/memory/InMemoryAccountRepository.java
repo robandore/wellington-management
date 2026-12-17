@@ -1,6 +1,7 @@
 package com.rod.financialprocessor.infrastructure.persistence.memory;
 
 import com.rod.financialprocessor.application.port.output.AccountRepository;
+import com.rod.financialprocessor.application.exception.AccountConflictException;
 import com.rod.financialprocessor.domain.model.Account;
 
 import java.util.Optional;
@@ -12,7 +13,9 @@ public class InMemoryAccountRepository implements AccountRepository {
 
     @Override
     public void save(Account account) {
-        accounts.put(account.getAccountId(), account);
+        if (accounts.putIfAbsent(account.getAccountId(), account) != null) {
+            throw new AccountConflictException(account.getAccountId());
+        }
     }
 
     @Override

@@ -8,26 +8,24 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.util.Currency;
 
+import static com.rod.financialprocessor.TestConstants.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class AccountTest {
 
-    private static final String ACCOUNT_ID = "account-1";
-    private static final Currency USD = Currency.getInstance("USD");
-
     @Test
     void createsAccountWithInitialBalanceAndCurrency() {
-        Account account = new Account(ACCOUNT_ID, new BigDecimal("100.00"), USD);
+        Account account = new Account(ACCOUNT_ID, AMOUNT_100, USD);
 
         assertThat(account.getAccountId()).isEqualTo(ACCOUNT_ID);
-        assertThat(account.getBalance()).isEqualByComparingTo("100.00");
+        assertThat(account.getBalance()).isEqualByComparingTo(AMOUNT_100);
         assertThat(account.getCurrency()).isEqualTo(USD);
     }
 
     @Test
     void creditsAndDebitsBalance() {
-        Account account = new Account(ACCOUNT_ID, new BigDecimal("100.00"), USD);
+        Account account = new Account(ACCOUNT_ID, AMOUNT_100, USD);
 
         account.credit(new BigDecimal("25.00"), USD);
         account.debit(new BigDecimal("40.00"), USD);
@@ -37,12 +35,12 @@ class AccountTest {
 
     @Test
     void rejectsDebitThatExceedsBalanceWithoutChangingBalance() {
-        Account account = new Account(ACCOUNT_ID, new BigDecimal("10.00"), USD);
+        Account account = new Account(ACCOUNT_ID, AMOUNT_100, USD);
 
-        assertThatThrownBy(() -> account.debit(new BigDecimal("10.01"), USD))
+        assertThatThrownBy(() -> account.debit(AMOUNT_100.add(BigDecimal.ONE), USD))
                 .isInstanceOf(InsufficientFundsException.class);
 
-        assertThat(account.getBalance()).isEqualByComparingTo("10.00");
+        assertThat(account.getBalance()).isEqualByComparingTo(AMOUNT_100);
     }
 
     @Test
@@ -53,14 +51,14 @@ class AccountTest {
 
     @Test
     void rejectsNullAccountId() {
-        assertThatThrownBy(() -> new Account(null, BigDecimal.ZERO, USD))
+        assertThatThrownBy(() -> new Account(null, AMOUNT_100, USD))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Account ID must not be blank");
     }
 
     @Test
     void rejectsNonPositiveCreditAmount() {
-        Account account = new Account(ACCOUNT_ID, BigDecimal.ZERO, USD);
+        Account account = new Account(ACCOUNT_ID, AMOUNT_100, USD);
 
         assertThatThrownBy(() -> account.credit(BigDecimal.ZERO, USD))
                 .isInstanceOf(InvalidAmountException.class);
@@ -68,10 +66,10 @@ class AccountTest {
 
     @Test
     void rejectsTransactionCurrencyDifferentFromAccountCurrency() {
-        Account account = new Account(ACCOUNT_ID, BigDecimal.ZERO, USD);
+        Account account = new Account(ACCOUNT_ID, AMOUNT_100, USD);
 
-        assertThatThrownBy(() -> account.credit(BigDecimal.ONE, Currency.getInstance("EUR")))
+        assertThatThrownBy(() -> account.credit(AMOUNT_100, Currency.getInstance("EUR")))
                 .isInstanceOf(CurrencyMismatchException.class);
-        assertThat(account.getBalance()).isEqualByComparingTo(BigDecimal.ZERO);
+        assertThat(account.getBalance()).isEqualByComparingTo(AMOUNT_100);
     }
 }

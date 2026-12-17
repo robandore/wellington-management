@@ -2,6 +2,7 @@ package com.rod.financialprocessor.api.exception;
 
 import com.rod.financialprocessor.api.dto.ErrorResponse;
 import com.rod.financialprocessor.application.exception.AccountNotFoundException;
+import com.rod.financialprocessor.application.exception.AccountConflictException;
 import com.rod.financialprocessor.application.exception.TransactionConflictException;
 import com.rod.financialprocessor.application.exception.TransactionNotFoundException;
 import com.rod.financialprocessor.domain.exception.CurrencyMismatchException;
@@ -33,7 +34,8 @@ public class RestExceptionHandler {
         return error(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
-    @ExceptionHandler({TransactionConflictException.class, InvalidTransactionStateException.class})
+    @ExceptionHandler({AccountConflictException.class, TransactionConflictException.class,
+            InvalidTransactionStateException.class})
     public ResponseEntity<ErrorResponse> handleConflict(RuntimeException exception) {
         return error(HttpStatus.CONFLICT, exception.getMessage());
     }

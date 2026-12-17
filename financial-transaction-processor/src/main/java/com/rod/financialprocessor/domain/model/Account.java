@@ -11,7 +11,7 @@ import java.util.Objects;
 public class Account {
 
     private final String accountId;
-    private BigDecimal balance;
+    private volatile BigDecimal balance;
     private final Currency currency;
 
     public Account(String accountId, BigDecimal initialBalance, Currency currency) {

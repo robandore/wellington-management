@@ -18,6 +18,7 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
+import static com.rod.financialprocessor.TestConstants.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -25,13 +26,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 class AsyncTransactionProcessorTest {
-
-    private static final String TRANSACTION_ID = "tx-1";
-    private static final String TRANSACTION_ID_2 = "tx-2";
-    private static final String ACCOUNT_ID = "account-1";
-    private static final String ACCOUNT_ID_2 = "account-2";
-    private static final Currency USD = Currency.getInstance("USD");
-    private static final BigDecimal AMOUNT_100 = new BigDecimal("100.00");
 
     @Test
     void processesCreditAndCompletesTransactionOnNamedWorker() {

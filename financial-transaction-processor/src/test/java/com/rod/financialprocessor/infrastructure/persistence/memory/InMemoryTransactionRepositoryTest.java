@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Currency;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CountDownLatch;
@@ -15,28 +14,27 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
+import static com.rod.financialprocessor.TestConstants.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class InMemoryTransactionRepositoryTest {
-
-    private static final Currency USD = Currency.getInstance("USD");
 
     private final InMemoryTransactionRepository repository = new InMemoryTransactionRepository();
 
     @Test
     void savesNewTransaction() {
-        Transaction transaction = transaction("tx-1");
+        Transaction transaction = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD);
 
         assertThat(repository.saveIfAbsent(transaction)).isEmpty();
-        assertThat(repository.findById("tx-1")).containsSame(transaction);
+        assertThat(repository.findById(TRANSACTION_ID)).containsSame(transaction);
     }
 
     @Test
     void retrievesExistingTransaction() {
-        Transaction transaction = transaction("tx-1");
+        Transaction transaction = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD);
         repository.saveIfAbsent(transaction);
 
-        assertThat(repository.findById("tx-1")).containsSame(transaction);
+        assertThat(repository.findById(TRANSACTION_ID)).containsSame(transaction);
     }
 
     @Test
@@ -46,13 +44,12 @@ class InMemoryTransactionRepositoryTest {
 
     @Test
     void preservesOriginalTransactionWhenIdAlreadyExists() {
-        Transaction original = transaction("tx-1");
-        Transaction duplicate = new Transaction("tx-1", "account-2", TransactionType.DEBIT,
-                new BigDecimal("99.00"), USD);
+        Transaction original = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD);
+        Transaction duplicate = new Transaction(TRANSACTION_ID, ACCOUNT_ID_2, TransactionType.DEBIT, new BigDecimal("99.00"), USD);
 
         assertThat(repository.saveIfAbsent(original)).isEmpty();
         assertThat(repository.saveIfAbsent(duplicate)).containsSame(original);
-        assertThat(repository.findById("tx-1")).containsSame(original);
+        assertThat(repository.findById(TRANSACTION_ID)).containsSame(original);
     }
 
     @Test
@@ -65,7 +62,7 @@ class InMemoryTransactionRepositoryTest {
         List<Transaction> transactions = new ArrayList<>();
 
         for (int i = 0; i < submissionCount; i++) {
-            Transaction transaction = transaction("shared-tx");
+            Transaction transaction = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD);
             transactions.add(transaction);
             submissions.add(executor.submit(() -> {
                 ready.countDown();
@@ -84,8 +81,8 @@ class InMemoryTransactionRepositoryTest {
             }
 
             assertThat(results.stream().filter(Optional::isEmpty)).hasSize(1);
-            assertThat(repository.findById("shared-tx")).isPresent();
-            Transaction saved = repository.findById("shared-tx").orElseThrow();
+            assertThat(repository.findById(TRANSACTION_ID)).isPresent();
+            Transaction saved = repository.findById(TRANSACTION_ID).orElseThrow();
             assertThat(transactions).contains(saved);
             assertThat(results.stream().filter(Optional::isPresent)
                     .map(Optional::orElseThrow)).allMatch(existing -> existing == saved);
@@ -95,10 +92,5 @@ class InMemoryTransactionRepositoryTest {
             start.countDown();
             executor.shutdownNow();
         }
-    }
-
-    private Transaction transaction(String transactionId) {
-        return new Transaction(transactionId, "account-1", TransactionType.CREDIT,
-                new BigDecimal("10.00"), USD);
     }
 }

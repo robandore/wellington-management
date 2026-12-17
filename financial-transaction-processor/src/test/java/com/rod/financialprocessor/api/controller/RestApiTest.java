@@ -1,6 +1,7 @@
 package com.rod.financialprocessor.api.controller;
 
 import com.rod.financialprocessor.api.exception.RestExceptionHandler;
+import com.rod.financialprocessor.application.exception.AccountConflictException;
 import com.rod.financialprocessor.application.exception.TransactionConflictException;
 import com.rod.financialprocessor.application.exception.TransactionNotFoundException;
 import com.rod.financialprocessor.application.port.input.AccountUseCase;
@@ -18,9 +19,9 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
-import java.util.Currency;
 import java.util.concurrent.RejectedExecutionException;
 
+import static com.rod.financialprocessor.TestConstants.*;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -33,11 +34,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest({AccountController.class, TransactionController.class})
 @Import(RestExceptionHandler.class)
 class RestApiTest {
-
-    private static final String TRANSACTION_ID = "tx-1";
-    private static final String ACCOUNT_ID = "account-1";
-    private static final Currency USD = Currency.getInstance("USD");
-    private static final BigDecimal AMOUNT_100 = new BigDecimal("100.00");
 
     @Autowired
     private MockMvc mockMvc;
@@ -62,6 +58,21 @@ class RestApiTest {
                 .andExpect(jsonPath("$.accountId").value(ACCOUNT_ID))
                 .andExpect(jsonPath("$.balance").value(100.00))
                 .andExpect(jsonPath("$.currency").value("USD"));
+    }
+
+    @Test
+    void returnsConflictWhenAccountIdAlreadyExists() throws Exception {
+        when(accountUseCase.createAccount(ACCOUNT_ID, AMOUNT_100, USD))
+                .thenThrow(new AccountConflictException(ACCOUNT_ID));
+
+        mockMvc.perform(post("/api/accounts")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"accountId":"%s","initialBalance":100.00,"currency":"USD"}
+                                """.formatted(ACCOUNT_ID)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status").value(409))
+                .andExpect(jsonPath("$.message").value("Account ID already exists: " + ACCOUNT_ID));
     }
 
     @Test

@@ -5,26 +5,21 @@ import com.rod.financialprocessor.domain.exception.InvalidTransactionStateExcept
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
-import java.util.Currency;
 
+import static com.rod.financialprocessor.TestConstants.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class TransactionTest {
 
-    private static final String TRANSACTION_ID = "tx-1";
-    private static final String ACCOUNT_ID = "account-1";
-    private static final Currency USD = Currency.getInstance("USD");
-
     @Test
     void createsTransactionWithExpectedAttributes() {
-        Transaction transaction = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT,
-                BigDecimal.ONE, USD);
+        Transaction transaction = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD);
 
         assertThat(transaction.getTransactionId()).isEqualTo(TRANSACTION_ID);
         assertThat(transaction.getAccountId()).isEqualTo(ACCOUNT_ID);
         assertThat(transaction.getType()).isEqualTo(TransactionType.CREDIT);
-        assertThat(transaction.getAmount()).isEqualByComparingTo(BigDecimal.ONE);
+        assertThat(transaction.getAmount()).isEqualByComparingTo(AMOUNT_100);
         assertThat(transaction.getCurrency()).isEqualTo(USD);
         assertThat(transaction.getStatus()).isEqualTo(TransactionStatus.PENDING);
     }
@@ -38,16 +33,14 @@ class TransactionTest {
 
     @Test
     void rejectsNullTransactionId() {
-        assertThatThrownBy(() -> new Transaction(null, ACCOUNT_ID, TransactionType.CREDIT,
-                BigDecimal.ONE, USD))
+        assertThatThrownBy(() -> new Transaction(null, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Transaction ID must not be blank");
     }
 
     @Test
     void rejectsNullAccountId() {
-        assertThatThrownBy(() -> new Transaction(TRANSACTION_ID, null, TransactionType.CREDIT,
-                BigDecimal.ONE, USD))
+        assertThatThrownBy(() -> new Transaction(TRANSACTION_ID, null, TransactionType.CREDIT, AMOUNT_100, USD))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Account ID must not be blank");
     }
@@ -56,8 +49,7 @@ class TransactionTest {
     void supportsValidStateTransitions() {
         for (TransactionStatus terminalStatus : new TransactionStatus[]{
                 TransactionStatus.COMPLETED, TransactionStatus.REJECTED, TransactionStatus.FAILED}) {
-            Transaction transaction = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT,
-                    BigDecimal.ONE, USD);
+            Transaction transaction = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.CREDIT, AMOUNT_100, USD);
 
             assertThat(transaction.getStatus()).isEqualTo(TransactionStatus.PENDING);
             transaction.transitionTo(TransactionStatus.PROCESSING);
@@ -69,8 +61,7 @@ class TransactionTest {
 
     @Test
     void rejectsInvalidStateTransitionsWithoutChangingStatus() {
-        Transaction transaction = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.DEBIT,
-                BigDecimal.ONE, USD);
+        Transaction transaction = new Transaction(TRANSACTION_ID, ACCOUNT_ID, TransactionType.DEBIT, AMOUNT_100, USD);
 
         assertThatThrownBy(() -> transaction.transitionTo(TransactionStatus.COMPLETED))
                 .isInstanceOf(InvalidTransactionStateException.class);
